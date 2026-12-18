@@ -1,4 +1,4 @@
 # RoadGuard AI — YOLO integration
 Run `python -m http.server 8000` in this folder and open http://localhost:8000. Internet is required for CDN libraries.
 Model included: Ultralytics YOLO11n, images float32 [1,3,640,640], output0 [1,8,8400], D00/D10/D20/D40, no exported NMS. Browser uses RGB letterbox, /255 normalization, class-aware NMS (0.45), confidence 0.25. These thresholds are starter choices. Compare predictions against Python YOLO on validation images before relying on results. Browser inference has not been end-to-end tested here. Lab edge view is a Sobel approximation, not full Canny. Priority rules are illustrative, not engineering assessments.
-Sample report format (example): RoadGuard-Inspection-RG-MXBWFOR4.pdf (ID RG-MXBWFOR4, 12/6/2026, download.jpg, ONNX source) shows Alligator crack (75.3% / 75%, box 0, 0, 256, 140) with Medium priority as rule-based screening only, not an engineering assessment.
+shows Alligator crack (75.3% / 75%, box 0, 0, 256, 140) with Medium priority as rule-based screening only, not an engineering assessment.
