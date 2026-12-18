@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101e30">
+  <title>RoadGuard AI | Intelligent Road Inspection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="RoadGuard AI home">
+        <span class="brand-mark">⌁</span><span>ROADGUARD<span class="brand-ai"> AI</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <a href="#home" class="nav-link active" data-page="home"><span>⌂</span> Overview</a>
+        <a href="#inspector" class="nav-link" data-page="inspector"><span>◎</span> AI Road Inspector</a>
+        <a href="#lab" class="nav-link" data-page="lab"><span>▦</span> Processing Lab</a>
+        <a href="#dashboard" class="nav-link" data-page="dashboard"><span>▥</span> Dashboard</a>
+        <a href="#reports" class="nav-link" data-page="reports"><span>▤</span> Reports</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="model-status"><span class="status-dot"></span><div><strong>Model status</strong><small id="modelStatus">Not configured</small></div></div>
+        <div class="sidebar-foot">ROADGUARD AI <span>LOCAL INFERENCE</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+        <div><div class="eyebrow" id="breadcrumb">WORKSPACE / OVERVIEW</div><h1 id="pageTitle">Road inspection overview</h1></div>
+        <div class="topbar-right"><span class="live-pill"><i></i> LOCAL WORKSPACE</span><div class="avatar">RG</div></div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <div class="kicker"><span class="kicker-line"></span> INTELLIGENT ROAD MONITORING</div>
+            <h2>Smarter roads.<br><em>Safer journeys.</em></h2>
+            <p>Identify road surface damage, review inspection evidence, and organize maintenance priorities with an AI-assisted inspection workflow.</p>
+            <div class="hero-actions"><a class="btn btn-primary" href="#inspector">Start inspection <span>↗</span></a><a class="btn btn-ghost" href="#dashboard">View dashboard</a></div>
+            <div class="hero-meta"><span>01 / INSPECT</span><span>02 / ANALYZE</span><span>03 / REPORT</span></div>
+          </div>
+          <div class="road-art" aria-label="Illustration of a road"><div class="road-sun"></div><div class="road-hill hill-one"></div><div class="road-hill hill-two"></div><div class="road-surface"><i></i><i></i><i></i></div><div class="road-label"><span class="status-dot"></span> ROAD CONDITION MONITORING</div></div>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">INSPECTION WORKFLOW</div><h3>From road image to actionable insight</h3></div><span class="muted">A streamlined inspection process</span></div>
+        <div class="steps-grid">
+          <article class="step-card"><span class="step-number">01</span><div class="step-icon">↥</div><h4>Upload evidence</h4><p>Choose a road image from your device to begin an inspection.</p></article>
+          <article class="step-card"><span class="step-number">02</span><div class="step-icon">⌗</div><h4>Analyze damage</h4><p>Run the configured detection model and review its predictions.</p></article>
+          <article class="step-card"><span class="step-number">03</span><div class="step-icon">▤</div><h4>Generate a report</h4><p>Save inspection details and export a PDF for documentation.</p></article>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">SUPPORTED LABELS</div><h3>Road damage categories</h3></div><span class="muted">RDD2022 class mapping</span></div>
+        <div class="category-grid">
+          <article class="category-card"><span class="class-code">D00</span><div class="category-swatch crack"></div><h4>Longitudinal crack</h4><p>Cracks running along the direction of travel.</p></article>
+          <article class="category-card"><span class="class-code">D10</span><div class="category-swatch transverse"></div><h4>Transverse crack</h4><p>Cracks crossing the direction of travel.</p></article>
+          <article class="category-card"><span class="class-code">D20</span><div class="category-swatch alligator"></div><h4>Alligator crack</h4><p>Interconnected cracking across the pavement.</p></article>
+          <article class="category-card"><span class="class-code">D40</span><div class="category-swatch pothole"></div><h4>Pothole</h4><p>Localized pavement breakup or surface cavity.</p></article>
+        </div>
+        <div class="notice"><span>ⓘ</span><div><strong>YOLO11n model included</strong><p>Upload a road image to run local AI inference.</p></div><a href="#inspector">Open inspector →</a></div>
+      </section>
+
+      <section class="page" id="page-inspector">
+        <div class="page-intro"><div><div class="eyebrow">COMPUTER VISION / INFERENCE</div><h2>AI Road Inspector</h2><p>Upload a road image and inspect model detections with visual evidence.</p></div><span class="tag tag-warning" id="inferenceBadge">MODEL NOT CONFIGURED</span></div>
+        <div class="inspector-layout">
+          <div class="panel upload-panel">
+            <div class="panel-heading"><div><span class="panel-index">01</span><h3>Image input</h3></div><span class="muted">JPG · PNG · JPEG</span></div>
+            <label class="dropzone" id="dropzone" for="imageInput"><input id="imageInput" type="file" accept="image/png,image/jpeg,image/jpg"><span class="upload-icon">↥</span><strong>Drop a road image here</strong><span>or <b>browse files</b> from your device</span><small>For best results, use a clear road-surface image.</small></label>
+            <div class="file-row hidden" id="fileRow"><span class="file-icon">▧</span><div><strong id="fileName">image.jpg</strong><small id="fileSize">0 KB</small></div><button class="icon-button" id="removeImage" title="Remove image">×</button></div>
+            <button class="btn btn-primary btn-wide" id="detectBtn" disabled>Run damage detection <span>→</span></button>
+            <div class="inline-note" id="inspectorMessage">Select an image to enable inspection.</div>
+            <div class="model-config"><strong>Integration status</strong><p id="configText">No ONNX model is configured. Add your trained model and update <code>js/model-config.js</code> when its specifications are available.</p></div>
+          </div>
+          <div class="panel result-panel">
+            <div class="panel-heading"><div><span class="panel-index">02</span><h3>Detection results</h3></div><span class="tag tag-neutral" id="resultState">AWAITING IMAGE</span></div>
+            <div class="image-stage" id="imageStage"><div class="empty-visual"><div class="empty-crosshair">⌗</div><strong>Inspection canvas</strong><span>Your uploaded image and detection overlays will appear here.</span></div><canvas id="resultCanvas" class="hidden"></canvas></div>
+            <div class="result-summary">
+              <div><span>Detections</span><strong id="detectionCount">—</strong></div>
+              <div><span>Damage categories</span><strong id="categoryCount">—</strong></div>
+              <div><span>Inspection status</span><strong class="small-value" id="inspectionStatus">Pending</strong></div>
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>Damage type</th><th>Confidence</th><th>Bounding box</th></tr></thead><tbody id="detectionsBody"><tr><td colspan="3" class="table-empty">No detections to display.</td></tr></tbody></table></div>
+            <div class="result-actions"><button class="btn btn-secondary" id="sendToLab" disabled>Open processing lab</button><button class="btn btn-secondary" id="quickReport" disabled>Download PDF</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-lab">
+        <div class="page-intro"><div><div class="eyebrow">IMAGE ANALYSIS / PIXEL OPERATIONS</div><h2>Image Processing Lab</h2><p>Explore classical image-processing transformations on your uploaded image.</p></div><span class="tag tag-teal">CANVAS-BASED</span></div>
+        <div class="panel lab-panel">
+          <div class="panel-heading"><div><span class="panel-index">01</span><h3>Processing workspace</h3></div><button class="btn btn-secondary btn-small" id="labUploadBtn">Choose image</button><input type="file" id="labInput" accept="image/*" hidden></div>
+          <div class="filter-tabs" id="filterTabs">
+            <button class="filter-tab active" data-filter="original">Original</button><button class="filter-tab" data-filter="grayscale">Grayscale</button><button class="filter-tab" data-filter="blur">Gaussian blur</button><button class="filter-tab" data-filter="canny">Canny edges</button><button class="filter-tab" data-filter="threshold">Thresholding</button>
+          </div>
+          <div class="lab-view"><canvas id="labCanvas"></canvas><div class="lab-empty" id="labEmpty">Upload an image to begin exploring processing techniques.</div></div>
+          <div class="filter-description" id="filterDescription"><strong>Original image</strong><span>The unmodified input image, used as the reference for all processing operations.</span></div>
+        </div>
+        <div class="info-grid"><article class="info-card"><span>01 / INTENSITY</span><h4>Grayscale</h4><p>Converts color pixels into intensity values to simplify visual analysis.</p></article><article class="info-card"><span>02 / SMOOTHING</span><h4>Gaussian blur</h4><p>Reduces high-frequency detail and noise using a Gaussian kernel approximation.</p></article><article class="info-card"><span>03 / EDGES</span><h4>Canny-style edges</h4><p>Highlights strong intensity transitions. This browser implementation is a simplified edge preview.</p></article><article class="info-card"><span>04 / SEGMENTATION</span><h4>Thresholding</h4><p>Separates pixels into two groups according to a selected intensity threshold.</p></article></div>
+      </section>
+
+      <section class="page" id="page-dashboard">
+        <div class="page-intro"><div><div class="eyebrow">ANALYTICS / LOCAL RECORDS</div><h2>Inspection dashboard</h2><p>Monitor saved inspections and review recorded damage patterns.</p></div><span class="tag tag-teal">LOCAL DATA</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>Total inspections</span><strong id="statInspections">0</strong><small>Saved in this browser</small><i>↗</i></article>
+          <article class="stat-card"><span>Total detections</span><strong id="statDetections">0</strong><small>Across saved inspections</small><i>⌗</i></article>
+          <article class="stat-card"><span>Potholes</span><strong id="statPotholes">0</strong><small>Class D40</small><i>◈</i></article>
+          <article class="stat-card"><span>High priority</span><strong id="statHigh">0</strong><small>Rule-based review</small><i>!</i></article>
+        </div>
+        <div class="charts-grid"><article class="panel chart-panel"><div class="panel-heading"><div><span class="panel-index">01</span><h3>Damage by category</h3></div></div><div class="chart-container"><canvas id="categoryChart"></canvas><div class="chart-empty" id="categoryEmpty">No saved detection data yet.</div></div></article><article class="panel chart-panel"><div class="panel-heading"><div><span class="panel-index">02</span><h3>Inspection activity</h3></div></div><div class="chart-container"><canvas id="activityChart"></canvas><div class="chart-empty" id="activityEmpty">Save inspections to populate activity.</div></div></article></div>
+        <div class="panel history-panel"><div class="panel-heading"><div><span class="panel-index">03</span><h3>Recent inspections</h3></div><button class="text-button" id="clearHistory">Clear history</button></div><div class="table-wrap"><table><thead><tr><th>Image</th><th>Date</th><th>Detections</th><th>Priority</th><th></th></tr></thead><tbody id="historyBody"><tr><td colspan="5" class="table-empty">No inspections saved yet.</td></tr></tbody></table></div></div>
+        <div class="priority-note"><span>ⓘ</span><div><strong>How priorities are assigned</strong><p>Priorities are preliminary rule-based review labels, not engineering assessments. Pothole detections are marked High; other detections are marked Medium. A qualified road engineer should verify maintenance decisions.</p></div></div>
+      </section>
+
+      <section class="page" id="page-reports">
+        <div class="page-intro"><div><div class="eyebrow">DOCUMENTATION / EXPORT</div><h2>Inspection reports</h2><p>Create downloadable PDF records from actual inspections performed in this browser.</p></div><span class="tag tag-teal">PDF EXPORT</span></div>
+        <div class="reports-layout"><div class="panel report-builder"><div class="panel-heading"><div><span class="panel-index">01</span><h3>Report builder</h3></div></div><div class="report-preview-icon">▤</div><h3>Road condition inspection report</h3><p>Generate a report containing the source image, detection results, confidence values, and a preliminary review priority.</p><div class="report-fields"><label>Inspection record<select id="reportSelect"><option value="">No saved inspections available</option></select></label><label>Inspector / prepared by<input id="inspectorName" type="text" placeholder="Enter inspector name (optional)"></label></div><button class="btn btn-primary btn-wide" id="generateReport" disabled>Generate PDF report <span>↓</span></button><div class="inline-note" id="reportMessage">Complete an inspection and save it to create a report.</div></div><div class="panel report-contents"><div class="eyebrow">REPORT CONTENTS</div><h3>What your PDF includes</h3><div class="report-item"><span>01</span><div><strong>Inspection details</strong><small>Record ID, date, image filename, inspector.</small></div></div><div class="report-item"><span>02</span><div><strong>Visual evidence</strong><small>Uploaded image with model bounding boxes, when available.</small></div></div><div class="report-item"><span>03</span><div><strong>Detection summary</strong><small>Damage classes, confidence scores, coordinates.</small></div></div><div class="report-item"><span>04</span><div><strong>Review priority</strong><small>Preliminary rule-based priority with limitations.</small></div></div><div class="notice notice-compact"><span>ⓘ</span><div><strong>Data stays in this browser</strong><p>Inspection history uses localStorage. Clearing browser data will remove locally stored records.</p></div></div></div></div>
+      </section>
+
+      <footer class="footer"><span>ROADGUARD AI <b>·</b> Intelligent Road Damage Inspection</span><span>YOLO11n · Browser inference</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
